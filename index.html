@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عملي الخامس صيانة</title>
-<meta name="description" content="عملي الخامس صيانة: تدريب تفاعلي بالعربية على دوائر الإلكترونيك بواجهة فحمية وذهبية. يختار الطالب تمريناً برقمه واسمه، ثم يفهم الدائرة ويربطها على بريدبورد ثلاثي الأبعاد.">
+<title>منصة التدريب الإلكتروني</title>
+<meta name="description" content="منصة التدريب الإلكتروني: تدريب تفاعلي بالعربية على دوائر الإلكترونيك بواجهة فحمية وذهبية. يختار الطالب تمريناً برقمه واسمه، ثم يفهم الدائرة ويربطها على بريدبورد ثلاثي الأبعاد.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
 <style>
 
@@ -95,23 +95,49 @@ footer{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top
 footer{opacity:1;color:var(--fg)}footer b{color:var(--accent)}footer h2{font-size:1.2rem;color:var(--accent)}
 footer b{display:block;font:800 1.2rem var(--head)}footer hr{width:70px;border:0;border-top:2px solid var(--accent);margin:0}
 .num{min-width:96px;padding:0 8px;text-align:center}
+.pl{display:grid;grid-template-columns:1fr;gap:12px;max-width:520px;width:100%;margin-inline:auto}
+.pc{display:flex;flex-direction:row;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;text-align:right;font-size:1.12rem;width:100%}
+.pc b{flex:1}.pc.soon{border-style:dashed;border-color:var(--accent);cursor:default;background:transparent}
+.pc.soon .num{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.pc.soon .num small{color:var(--accent)}
+.badge{color:var(--accent);font:800 1rem var(--head);animation:soon 2.4s ease-in-out infinite;direction:ltr;white-space:nowrap}
+@keyframes soon{0%,100%{opacity:.18}50%{opacity:1}}
+.pc .ic{font-size:1.7rem;line-height:1}
+main{min-height:100dvh;box-sizing:border-box}
+#stagesScr,#deptScr{margin-block:auto;padding-block:16px}
+#stagesScr:not([hidden]),#deptScr:not([hidden]){display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.num{font-size:1.7rem!important}
+#stagesScr.go header,#deptScr.go header,#home.go>.bar{animation:rise .5s both}
+.go .pc{animation:side .5s calc(var(--i)*110ms + .15s) both}
+@media (prefers-reduced-motion:reduce){#stagesScr.go *,#deptScr.go *{animation:none!important}.badge{animation:none;opacity:1}}
 </style>
-<style>body{margin:0}[hidden]{display:none!important}</style>
+<style>body{margin:0}[hidden]{display:none!important}footer{display:block;border:0;background:none;border-radius:0;padding:14px 0 4px;margin-top:10px;font-weight:500;text-align:center;color:var(--muted);font-size:clamp(.68rem,3.4vw,.95rem);white-space:nowrap;gap:0}footer p{margin:3px 0}footer b{display:inline;font:800 1em var(--head);color:var(--accent)}footer hr,footer h2{display:none}
+#cards .card .num{width:96px;min-width:96px;height:64px;border-radius:14px;padding:4px 6px;font-size:1rem!important;font-weight:800;line-height:1.4!important;text-align:center}#enter .num{min-width:150px;height:auto;padding:18px 28px;font-size:1.8rem!important;line-height:1.4!important}
+</style>
 </head>
 <body>
 <main>
 <div id="splash" aria-hidden="true">
 <svg viewBox="0 0 280 120"><path d="M20 60H70l8-18 14 36 14-36 14 36 14-36 8 18H190M214 60H260V105H20V60" fill="none" stroke="#ffc53d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="202" cy="60" r="13" fill="#3e424d"/></svg>
-<h2>عملي الخامس صيانة</h2>
+<h2>منصة التدريب الإلكتروني</h2>
 </div>
 <div id="enter" hidden><div class="num"></div><h2></h2></div>
-<div id="home">
-<header><h1>عملي الخامس صيانة</h1><p>اختر التمرين</p></header>
+<div id="stagesScr" hidden>
+<header><h1>منصة التدريب الإلكتروني</h1><p>اختر المرحلة</p></header>
+<div id="stageList" class="pl"></div>
+</div>
+<div id="deptScr" hidden>
+<div class="bar"><button id="backS">→ المراحل</button></div>
+<header><h1>المرحلة الثانية</h1></header>
+<div id="deptList" class="pl"></div>
+</div>
+<div id="home" hidden>
+<div class="bar"><button id="backD">→ الأقسام</button></div>
+<header><h1>صيانة الأجهزة الطبية</h1><p>المرحلة الثانية · اختر التمرين</p></header>
 <div id="cards"></div>
 </div>
 <div id="ex" hidden>
 <div class="bar"><button id="back">→ التمارين</button><h2 id="title"></h2></div>
-<div id="tabs"><button>📖 افهم</button><button>🔌 اربط</button></div>
 <section id="s0">
 <details><summary>دليل الألوان</summary><div class="legend" id="legend"></div></details>
 <div class="row" id="list"></div>
@@ -137,7 +163,7 @@ footer b{display:block;font:800 1.2rem var(--head)}footer hr{width:70px;border:0
 <div class="tip" id="tip"></div>
 </section>
 </div>
-<footer><p>إعداد الطالب<b>حسين أحمد سليم</b></p><hr><p>تحت إشراف المدرّستين المحترمتين<b>الست سحر ✦ الست دعاء</b></p><hr><h2>إعدادية بابل المهنية للبنين</h2></footer>
+<footer><p id="sup" hidden>بإشراف المدرستين الفاضلتين: <b>الست سحر</b> و<b>الست دعاء</b></p><p class="cr">إعداد الطالب <b>حسين أحمد سليم</b> · إعدادية بابل المهنية</p></footer>
 </main>
 <script>
 const WORDS={res:'مقاومة|مقاومات|مقاومتان|متغيرة|متغيرتان',cap:'متسعة|متسعات',tr:'ترانزستور|قاعدة|مجمّع|باعث',dio:'زينر|دايود|خلية|ثنائي|LED',met:'أميتر|فولتميتر|µA',src:'موجب|مصدر|بطارية',gnd:'سالب|أرضي',key:'التوالي|التوازي|توالي|توازي'};
@@ -674,17 +700,33 @@ return{open:(i,s)=>{ci=i;st=s;start()}};
 }
 const EX=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع أ','السابع ب','الثامن أ','الثامن ب','التاسع','العاشر','الحادي عشر'];
 const NAMES=['دائرة موحد نصف الموجة','الدائرة التفصيلية للموحد القنطري (موجة كاملة)','الدائرة الكهربائية لمضاعف نصف الموجة','الدائرة الكهربائية للمقلم','دائرة ثنائي الانبعاث الضوئي','الدائرة الكهربائية لخواص الثنائي الضوئي','الدائرة الكهربائية لخواص الدخل للترانزستور','الدائرة الكهربائية لخواص الخرج للترانزستور','دائرة منظم التوالي','دائرة منظم التوازي','دائرة المفتاح الإلكتروني باستخدام الترانزستور','الدائرة الكهربائية لمكبر الباعث المشترك','الدائرة الكهربائية لمكبر القاعدة المشتركة'];
-const badge=c=>`<span><small>التمرين</small>${EX[D.cards.indexOf(c)]}</span>`;
+const NUM=['1','2','3','4','5','6','7أ','7ب','8أ','8ب','9','10','11'];const badge=c=>`<span>التمرين<br>${EX[D.cards.indexOf(c)]}</span>`;
 const D=app2d(s0);let T=null,cur=0,timer;const tabs=[...document.querySelectorAll('#tabs button')];
-function tab(t){tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===t));s0.hidden=t===1;s1.hidden=t!==1;s0.classList.add('learn');
- if(!t)D.open(cur,0);else{if(!T)T=app3d(s1);else dispatchEvent(new Event('resize'));T.open(cur,0)}}
+function tab(){s0.hidden=true;s1.hidden=false;if(!T)T=app3d(s1);else dispatchEvent(new Event('resize'));T.open(cur,0)}
 tabs.forEach((b,t)=>b.onclick=()=>{ex.classList.remove('go');tab(t)});
 function openEx(i,c){cur=i;home.hidden=true;ex.hidden=false;ex.classList.add('go');title.textContent=c.n;scrollTo(0,0);
  enter.querySelector('.num').innerHTML=badge(c);enter.querySelector('h2').textContent=c.n;enter.hidden=false;clearTimeout(timer);timer=setTimeout(()=>enter.hidden=true,1250);tab(0)}
 D.cards.forEach((c,i)=>c.n=NAMES[i]);
 D.cards.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.style.setProperty('--i',i);b.innerHTML=`<span class="num">${badge(c)}</span><b>${c.n}</b>`;b.onclick=()=>openEx(i,c);cards.append(b)});
 back.onclick=()=>{ex.hidden=true;home.hidden=false;scrollTo(0,0)};
-let shown=false;const start0=()=>{if(shown)return;shown=true;splash.classList.add('bye');home.classList.add('go');setTimeout(()=>splash.hidden=true,450)};
+
+const SC=document.createElement.bind(document);
+const scr={stages:stagesScr,dept:deptScr,home:home};
+function go(n){ex.hidden=true;sup.hidden=n!=='home';Object.entries(scr).forEach(([k,e])=>{e.hidden=k!==n;e.classList.remove('go')});void scr[n].offsetWidth;scr[n].classList.add('go');scrollTo(0,0)}
+function pcard(list,i,num,title,opt){const b=SC('button');b.className='pc'+(opt.soon?' soon':'');b.style.setProperty('--i',i);
+ b.innerHTML=`<span class="num">${num}</span><b>${title}</b>${opt.badge?`<span class="badge">${opt.badge}</span>`:''}`;
+ if(opt.soon)b.setAttribute('aria-disabled','true');else b.onclick=opt.f;list.append(b)}
+const stg=(w)=>w;
+pcard(stageList,0,'1','المرحلة الأولى',{soon:1,badge:'جاري التطوير'});
+pcard(stageList,1,'2','المرحلة الثانية',{f:()=>go('dept')});
+pcard(stageList,2,'3','المرحلة الثالثة',{soon:1,badge:'COMING SOON'});
+const ICON={bolt:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',med:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>'};
+const dp=(e)=>`<span class="ic">${ICON[e]}</span>`;
+pcard(deptList,0,dp('bolt'),'قسم الكهرباء',{soon:1,badge:'جاري التطوير'});
+pcard(deptList,1,dp('med'),'صيانة الأجهزة الطبية',{f:()=>go('home')});
+backS.onclick=()=>go('stages');backD.onclick=()=>go('dept');
+back.onclick=()=>{ex.hidden=true;home.hidden=false;scrollTo(0,0)};
+let shown=false;const start0=()=>{if(shown)return;shown=true;splash.classList.add('bye');go('stages');setTimeout(()=>splash.hidden=true,450)};
 splash.onclick=start0;setTimeout(start0,2600);
 </script>
 </body>
