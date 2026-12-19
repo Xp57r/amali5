@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منصة التدريب الإلكتروني</title>
+<meta name="claude:search" content="منصة تدريب إلكتروني تفاعلية بالعربية على دوائر الإلكترونيك. يختار الطالب تمريناً، ثم يشاهد الدائرة ويركّب قطعها ويوصلها ويرسمها، ثم يربطها على بريدبورد ثلاثي الأبعاد. واجهة داكنة بلمسات ذهبية، قريبة من ألعاب التعلم التفاعلية.">
 <meta name="description" content="منصة التدريب الإلكتروني: تدريب تفاعلي بالعربية على دوائر الإلكترونيك بواجهة فحمية وذهبية. يختار الطالب تمريناً برقمه واسمه، ثم يفهم الدائرة ويربطها على بريدبورد ثلاثي الأبعاد.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
 <style>
@@ -113,6 +114,7 @@ main{min-height:100dvh;box-sizing:border-box}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}footer{display:block;border:0;background:none;border-radius:0;padding:14px 0 4px;margin-top:10px;font-weight:500;text-align:center;color:var(--muted);font-size:clamp(.68rem,3.4vw,.95rem);white-space:nowrap;gap:0}footer p{margin:3px 0}footer b{display:inline;font:800 1em var(--head);color:var(--accent)}footer hr,footer h2{display:none}
 #cards .card .num{width:96px;min-width:96px;height:64px;border-radius:14px;padding:4px 6px;font-size:1rem!important;font-weight:800;line-height:1.4!important;text-align:center}#enter .num{min-width:150px;height:auto;padding:18px 28px;font-size:1.8rem!important;line-height:1.4!important}
+#trayBox{background:var(--card);border:2px dashed var(--accent);border-radius:14px;padding:8px;min-height:56px;direction:rtl}#trayBox button{touch-action:none;font-size:.9rem}#s1.tr #stages{grid-template-columns:repeat(3,1fr)}#s1.tr #stages button:nth-child(2){display:block}
 </style>
 </head>
 <body>
@@ -128,12 +130,12 @@ main{min-height:100dvh;box-sizing:border-box}
 </div>
 <div id="deptScr" hidden>
 <div class="bar"><button id="backS">→ المراحل</button></div>
-<header><h1>المرحلة الثانية</h1></header>
+<header><h1 id="dh">المرحلة الثانية</h1></header>
 <div id="deptList" class="pl"></div>
 </div>
 <div id="home" hidden>
 <div class="bar"><button id="backD">→ الأقسام</button></div>
-<header><h1>صيانة الأجهزة الطبية</h1><p>المرحلة الثانية · اختر التمرين</p></header>
+<header><h1>صيانة الأجهزة الطبية</h1><p id="hp">المرحلة الثانية · اختر التمرين</p></header>
 <div id="cards"></div>
 </div>
 <div id="ex" hidden>
@@ -155,7 +157,9 @@ main{min-height:100dvh;box-sizing:border-box}
 <div id="stages"></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <div class="row" id="tools"></div>
+<div id="capBox" hidden></div>
 <canvas id="cv" aria-label="لوحة التوصيل ثلاثية الأبعاد"></canvas>
+<div class="row tray" id="trayBox" hidden></div>
 <div class="row" id="views"></div>
 <div id="sch" hidden></div>
 <div class="tip"><p><b>سر البريدبورد:</b> كل عمود من 5 ثقوب (a–e أو f–j) متصل داخلياً. الشق في الوسط يفصل النصفين. المستطيل المظلل <b style="color:var(--wp)">بالأحمر +</b> والمظلل <b style="color:var(--cap)">بالأزرق −</b> كل منهما متصل على طول اللوحة.</p>
@@ -518,6 +522,172 @@ const LAY=[
 ];
 bands['100']='1 0 1';bands['330']='3 3 1';
 const EXTRA=['خطر: طرف 220V للمحولة لا يوصل بالبريدبورد أبداً. يوصل بالبريدبورد الطرف الثانوي 6V فقط، وبإشراف المدرّسة.','خطر: طرف 220V لا يقترب من البريدبورد. انتبه لاتجاه الحلقة على كل ثنائي ولقطبية المتسعة.','خطر: طرف 220V لا يقترب من البريدبورد. الخرج سالب، فانتبه لقطبية الفولتميتر والمتسعة.','A و B وصلناهما بسلك إلى الأرضي. اتبع خطوة العمل في كتابك إذا طلبت غير ذلك.','التوصيل هنا مطابق لرسم الكتاب، لذلك لا يضيء الثنائي (منحاز عكسياً).','','BC140: تأكد من ترتيب الأرجل (E B C) من ورقة البيانات قبل التركيب.','BC140: تأكد من ترتيب الأرجل (E B C) من ورقة البيانات قبل التركيب.','BC107: تأكد من ترتيب الأرجل من ورقة البيانات.','ترتيب أرجل الترانزستور يختلف من نوع لآخر، فتأكد منه.','أرجل 2N2222A تختلف بين الشركات، فتأكد من ورقة البيانات. الرجل الطويلة للـLED هي الموجب.','BC850C قطعة سطحية صغيرة (SMD) لا تدخل البريدبورد مباشرة. غالباً يستعمل المختبر BC547 بدلها. انتبه لقطبية المتسعات (+).','BC850C قطعة سطحية (SMD)، وغالباً يستعمل المختبر BC547 بدلها (تأكد من ترتيب أرجله). انتبه لقطبية المتسعات (+).'];
+// ---------- stage 1 exercises (generated from compact specs) ----------
+TYPE.ind='tr';TYPE.sw='met';TYPE.lamp='dio';TYPE.osc='met';
+const _pins=pins,_shape=shape;
+pins=p=>{const{x,y,t}=p;let r;
+ if(t==='ind'||t==='sw')r=p.v?{a:[0,-40],b:[0,40]}:{a:[-40,0],b:[40,0]};
+ else if(t==='lamp')r={a:[0,-24],b:[0,24]};
+ else if(t==='osc')r={a:[-25,45],b:[25,45]};
+ else if(t==='meter'&&p.w)r={a:[-p.w,0],b:[p.w,0]};
+ else if(t==='meter'&&p.vw)r={a:[0,-p.vw],b:[0,p.vw]};
+ else return _pins(p);
+ const o={};for(const k in r)o[k]=[x+r[k][0],y+r[k][1]];return o};
+shape=p=>{const c=col(TYPE[p.t]);let g,txt='';
+ const rot=`<g transform='rotate(${p.v?90:0})'>`;
+ if(p.t==='ind')g=rot+L('M-40 0H-28a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0H40')+'</g>';
+ else if(p.t==='sw')g=rot+L('M-40 0H-18M18 0H40M-18 0L14 -20')+`<circle cx='-18' r='3' fill='${c}'/><circle cx='18' r='3' fill='${c}'/></g>`;
+ else if(p.t==='lamp')g=CI(24)+L('M-17 -17L17 17M17 -17L-17 17');
+ else if(p.t==='osc'){g=`<rect x='-60' y='-35' width='120' height='70' rx='6' fill='var(--paper)'/>`+L('M-25 35V45M25 35V45M-45 5q9 -22 18 0t18 0t18 0t18 0');txt=TX('OSC',0,-14,c,15)}
+ else if(p.t==='meter'&&(p.w||p.vw)){const d=p.w?`M${p.x-p.w} ${p.y}H${p.x-24}M${p.x+24} ${p.y}H${p.x+p.w}`:`M${p.x} ${p.y-p.vw}V${p.y-24}M${p.x} ${p.y+24}V${p.y+p.vw}`;return _shape(p)+`<path d='${d}' fill='none' stroke='${c}' stroke-width='3.5'/>`}
+ else return _shape(p);
+ const lb=(p.l||[]).map(([s,dx,dy,a])=>TX(s,dx,dy,c,17,a||'middle')).join('');
+ return`<g transform='translate(${p.x} ${p.y})'><g fill='none' stroke='${c}' stroke-width='3.5' stroke-linejoin='round'>${g}</g>${txt}${lb}</g>`};
+const route=(P,d,c)=>{const T=d==='v'?([x,y])=>[y,x]:a=>a,Q=P.map(T),w=[],j=[],xs=Q.map(q=>q[0]),mn=Math.min(...xs),mx=Math.max(...xs),dir=q=>q[1]<c?'u':q[1]>c?'d':'e',g={};
+ if(mx>mn)w.push([[mn,c],[mx,c]]);
+ Q.forEach(q=>{if(q[1]!==c)w.push([q,[q[0],c]]);(g[q[0]+dir(q)]=g[q[0]+dir(q)]||[]).push(q)});
+ [...new Set(xs)].forEach(x=>{if((x>mn)+(x<mx)+new Set(Q.filter(q=>q[0]===x).map(dir)).size>=3)j.push([x,c])});
+ Object.values(g).forEach(a=>{a.sort((p,q)=>Math.abs(p[1]-c)-Math.abs(q[1]-c));a.slice(0,-1).forEach(q=>j.push(q))});
+ return{w:w.map(s=>s.map(T)),j:j.map(T)}};
+const mk=s=>{const pos={},parts=s.parts.map(([id,t,x,y,name,lab,o={}])=>{const p=P(id,t,x,y,{name,...o});
+  if(lab){const vt=p.v||p.vw||['src','ac','bat'].includes(t);p.l=[[lab,vt?(['src','ac'].includes(t)?36:t==='bat'?28:18):0,vt?6:-24,vt?'start':'middle']]}return p});
+ parts.forEach(p=>{const q=pins(p);for(const k in q)pos[p.id+'.'+k]=q[k]});
+ const nets=s.nets.map(([c,pn,d,v])=>{const pl=pn.split(' '),r=route(pl.map(q=>pos[q]),d,v);return{c,pins:pl,w:r.w,j:r.j}});
+ const seen=new Set(),used=new Set(),steps=[...parts].sort((a,b)=>a.x-b.x||a.y-b.y).map((p,k)=>{seen.add(p.id);const ns=[];nets.forEach((n,i)=>{if(!used.has(i)&&n.pins.every(q=>seen.has(q.split('.')[0]))){used.add(i);ns.push('n'+i)}});
+  return[`${k?'ضع':'ابدأ بـ'} «${p.name}»${ns.length?' ثم صِل الأسلاك الجاهزة.':'.'}`,[p.id,...ns].join(' ')]});
+ return{n:s.n||'',fig:s.fig,vb:s.vb,parts,nets,steps,tip:s.tip}};
+const bnd=o=>{const e=Math.floor(Math.log10(o)),s=Math.round(o/10**(e-1));return`${(s/10)|0} ${s%10} ${e-1}`};
+const INT=['res','ind','cap'];
+const autoLay=c=>{let xi=1;const out=[],ints=c.parts.filter(p=>INT.includes(p.t)),exts=c.parts.filter(p=>!INT.includes(p.t)&&!p.skip3),
+ pn=p=>[...new Set(c.nets.flatMap(n=>n.pins).filter(q=>q.startsWith(p.id+'.')).map(q=>q.split('.')[1]))].sort().filter(k=>!p.pins3||p.pins3.includes(k));
+ ints.forEach((p,k)=>{const r=k%2?'g':'d',legs={[p.id+'.a']:r+xi,[p.id+'.b']:r+(xi+3)};
+  if(p.t==='cap')out.push(['cap',p.name,legs,{np:1}]);
+  else{const v=p.ohm?String(p.ohm):'none';if(p.ohm)bands[v]=bnd(p.ohm);out.push(['res',p.name,legs,p.t==='ind'?{v,col:'#7b2cbf'}:{v}])}
+  if(k%2||k===ints.length-1)xi+=4});
+ let tx=xi,bx=xi;const CT={meter:'met',osc:'met',sw:'met',lamp:'dio'};
+ exts.forEach((p,k)=>{const top=k%2===0,c0=top?tx:bx,row=top?'b':'h',legs={};pn(p).forEach((q,i)=>legs[p.id+'.'+q]=row+(c0+i*2));
+  out.push(['ext',p.name,legs,{at:[c0+1,top?-4.5:18.5],cat:CT[p.t]||'src'}]);if(top)tx+=5;else bx+=5});
+ return{cols:Math.max(tx,bx,16),p:out}};
+const ohm=(fig,sv,rv,tip)=>({fig,vb:[600,330],parts:[['Vs','src',70,170,'مصدر جهد مستمر '+sv,sv],['A','meter',220,70,'أميتر A',0,{h:1,s:'A'}],['V','meter',360,170,'فولتميتر V',0,{s:'V'}],['R','res',500,170,`مقاومة ${rv}Ω`,rv+'Ω',{v:1,ohm:rv}]],nets:[['p','Vs.a A.a','h',70],['p','A.b V.a R.a','h',70],['n','V.b R.b Vs.b','h',270]],tip});
+const ser=(fig,t,sl,els,tip)=>{const parts=[['S',t,60,190,sl[0],sl[1]],['A','meter',150,80,'أميتر A',0,{h:1,s:'A'}]],nets=[['p','S.a A.a','h',80]];let prev='A.b';
+ els.forEach(([et,nm,lb,o],i)=>{const x=280+130*i,id='E'+(i+1),vi='V'+(i+1);parts.push([id,et,x,80,nm,lb,o],[vi,'meter',x,165,'فولتميتر '+vi,0,{s:vi,w:et==='cap'?30:40}]);nets.push(['s',`${prev} ${id}.a ${vi}.a`,'h',80]);prev=`${id}.b ${vi}.b`});
+ nets.push(['n',prev+' S.b','h',270]);return{fig,vb:[280+130*els.length,300],parts,nets,tip}};
+const SPEC=[
+ohm('شكل 4-3','0–12V',470,['احفظها: <b>أميتر على التوالي، وفولتميتر على التوازي مع المقاومة.</b>','الهدف: العلاقة الطردية بين التيار والجهد مع ثبوت المقاومة. غيّر المصدر من 0 إلى 12V وسجّل التيار.']),
+ohm('شكل 4-5','12V',980,['احفظها: <b>نفس دائرة تمرين 4، لكن الجهد ثابت والمقاومة تتغير.</b>','الهدف: العلاقة العكسية بين التيار والمقاومة. ثبّت الجهد على 10V ثم بدّل R1 بالمقاومات 330 و470 و560 و680 و820 و980Ω وسجّل التيار.']),
+ser('شكل 5-8','src',['مصدر جهد مستمر 10V','10V'],[['res','مقاومة R1 = 120Ω','R1 120Ω',{ohm:120}],['res','مقاومة R2 = 220Ω','R2 220Ω',{ohm:220}],['res','مقاومة R3 = 390Ω','R3 390Ω',{ohm:390}]],['احفظها: <b>أميتر واحد، والمقاومات على التوالي، وفولتميتر على كل مقاومة.</b>','RT = R1 + R2 + R3، والتيار نفسه في كل المقاومات.']),
+{fig:'شكل 5-10',vb:[640,400],parts:[['Vs','src',60,215,'مصدر جهد مستمر 10V','10V'],['AT','meter',190,70,'أميتر الكلي I',0,{h:1,s:'I'}],['A1','meter',300,170,'أميتر I1',0,{s:'I1'}],['R1','res',300,270,'مقاومة R1 = 680Ω','R1 680Ω',{v:1,ohm:680}],['A2','meter',420,170,'أميتر I2',0,{s:'I2'}],['R2','res',420,270,'مقاومة R2 = 470Ω','R2 470Ω',{v:1,ohm:470}],['A3','meter',540,170,'أميتر I3',0,{s:'I3'}],['R3','res',540,270,'مقاومة R3 = 390Ω','R3 390Ω',{v:1,ohm:390}]],
+ nets:[['p','Vs.a AT.a','h',70],['p','AT.b A1.a A2.a A3.a','h',70],['s','A1.b R1.a','v',300],['s','A2.b R2.a','v',420],['s','A3.b R3.a','v',540],['n','R1.b R2.b R3.b Vs.b','h',360]],
+ tip:['احفظها: <b>أميتر كلي في الخط الرئيسي، وأميتر لكل فرع.</b>','الجهد نفسه على كل المقاومات، والتيار الكلي = مجموع تيارات الفروع.','ملاحظة: كتابك يذكر فولتميتر في الأجهزة، لكن الشكل فيه أميترات فقط. رسمتها كالشكل.']},
+ohm('شكل 5-12','12V',390,['احفظها: <b>أميتر على التوالي، وفولتميتر على التوازي مع المقاومة.</b>','القدرة P = V × I. جرّب المقاومتين 390Ω و640Ω.']),
+{fig:'شكل 6-7',vb:[600,320],parts:[['Om','meter',300,70,'أوميتر Ω',0,{h:1,s:'Ω'}],['C','cap',300,250,'متسعة تحت الفحص','C',{}]],nets:[['s','Om.a C.a','v',120],['s','Om.b C.b','v',480]],
+ tip:['احفظها: <b>أوميتر على طرفي المتسعة.</b>','المتسعة الصالحة: المقاومة تبدأ صغيرة ثم ترجع بسرعة إلى القيمة العالية جداً.','قبل الفحص فرّغ المتسعة بسلك معزول على طرفيها.']},
+{fig:'',vb:[740,360],parts:[['B1','bat',150,250,'بطارية 1.5V (1)','1.5V'],['B2','bat',150,130,'بطارية 1.5V (2)','1.5V'],['B3','bat',270,250,'بطارية 1.5V (3)','1.5V'],['B4','bat',270,130,'بطارية 1.5V (4)','1.5V'],['R','res',420,60,'مقاومة 1kΩ','1kΩ',{ohm:1000}],['V','meter',420,135,'فولتميتر V',0,{s:'V',w:40}],['A','meter',560,60,'أميتر A',0,{h:1,s:'A'}],['K','sw',660,160,'مفتاح (on-off)','K',{v:1}]],
+ nets:[['p','B2.a B4.a R.a V.a','h',60],['s','B2.b B1.a','v',150],['s','B4.b B3.a','v',270],['p','R.b V.b A.a','h',60],['p','A.b K.a','h',60],['n','K.b B1.b B3.b','h',330]],
+ tip:['احفظها: <b>بطاريتان على التوالي في كل فرع، والفرعان على التوازي.</b>','التوالي يرفع الفولتية، والتوازي يزيد التيار.','انتبه: قطبية البطاريات غير ظاهرة في الصورة، رسمتها بالموجب نحو الأعلى. تأكد من كتابك.']},
+{fig:'شكل 7-3',vb:[580,370],parts:[['Bt','bat',80,140,'بطارية 10V','10V'],['ri','res',80,240,'المقاومة الداخلية ri (افتراضية)','ri',{v:1}],['V','meter',200,170,'فولتميتر V',0,{s:'V'}],['A','meter',360,60,'أميتر A',0,{h:1,s:'A'}],['RV','res',500,170,'مقاومة متغيرة 100Ω','R=100Ω',{v:1,ohm:100}]],
+ nets:[['p','Bt.a V.a A.a','h',60],['p','A.b RV.a','h',60],['n','V.b RV.b ri.b','h',330],['s','Bt.b ri.a','v',80]],
+ tip:['احفظها: <b>المقاومة الداخلية ri على التوالي مع البطارية.</b>','ri = (VNL − VFL) / IL: جهد اللاحمل ناقص جهد الحمل، مقسوماً على تيار الحمل.','غيّر المقاومة المتغيرة إلى 100 و50 و25 و10Ω واحسب المعدل. ri هنا قطعة افتراضية تمثل مقاومة البطارية الداخلية.']},
+{fig:'شكل 8-5',vb:[580,360],parts:[['G','ac',100,200,'مولد إشارة (Function Generator)',0],['OS','osc',420,110,'راسم الإشارة (Oscilloscope)',0],['GD','gnd',270,300,'أرضي',0,{skip3:1}]],nets:[['p','G.a OS.a','v',100],['n','G.b OS.b GD.a','h',300]],
+ tip:['احفظها: <b>مولد الإشارة إلى القناة A، والأرضي مشترك.</b>','اضبط مفتاح الفولتية على 2V/cm ومفتاح الزمن على 0.5/cm. اقرأ القيمة العظمى وزمن الموجة وسجّلهما.']},
+ser('شكل 9-5','ac',['مولد إشارة 10V p-p','10V p-p'],[['res','مقاومة R = 560Ω','R 560Ω',{ohm:560}],['ind','ملف L = 50mH','L 50mH',{}]],['احفظها: <b>أميتر، ثم R، ثم L، وفولتميتر على كل منهما.</b>','قس VR و VL وتيار الدائرة I. المدخل 10V (قمة إلى قمة) وتردد 100Hz.','اخترت R = 560Ω من قائمة (220 و560 و1kΩ).']),
+ser('شكل 9-7','ac',['مولد إشارة 10V p-p','10V p-p'],[['res','مقاومة R = 1kΩ','R 1kΩ',{ohm:1000}],['cap','متسعة C = 1µF','C 1µF',{}]],['احفظها: <b>أميتر، ثم R، ثم C، وفولتميتر على كل منهما.</b>','قس VR و VC وتيار الدائرة I. المدخل 10V (قمة إلى قمة).']),
+ser('شكل 9-9','ac',['مولد إشارة 30V p-p','30V p-p'],[['res','مقاومة R = 560Ω','R 560Ω',{ohm:560}],['ind','ملف L = 72mH','L 72mH',{}],['cap','متسعة C = 9.1nF','C 9.1nF',{}]],['احفظها: <b>R ثم L ثم C على التوالي، وفولتميتر على كل واحد.</b>','ثبّت Vin على 5V (قمة إلى قمة)، وغيّر التردد حسب الجدول وسجّل النتائج.']),
+{fig:'شكل 9-11',vb:[660,450],parts:[['S','ac',60,240,'مولد إشارة 5V p-p','5V p-p'],['AT','meter',200,70,'أميتر الكلي I',0,{h:1,s:'I'}],['AR','meter',360,150,'أميتر IR',0,{s:'IR'}],['R','res',360,250,'مقاومة 1kΩ','R 1kΩ',{v:1,ohm:1000}],['AL','meter',520,150,'أميتر IL',0,{s:'IL'}],['Rp','res',520,250,'مقاومة حماية 100Ω','100Ω',{v:1,ohm:100}],['L','ind',520,340,'ملف L = 7mH','L 7mH',{v:1}]],
+ nets:[['p','S.a AT.a','h',70],['p','AT.b AR.a AL.a','h',70],['s','AR.b R.a','v',360],['s','AL.b Rp.a','v',520],['s','Rp.b L.a','v',520],['n','R.b L.b S.b','h',420]],
+ tip:['احفظها: <b>ثلاثة أميترات: الكلي، وتيار المقاومة IR، وتيار المحاثة IL.</b>','مقاومة 100Ω مع الملف للحماية. Vin = 5V (قمة إلى قمة) والتردد 1kHz، وكرره بـ 2 و3 و4kHz.']},
+{fig:'شكل 9-13',vb:[720,370],parts:[['S','ac',60,200,'مولد إشارة 5V p-p','5V p-p'],['AT','meter',200,70,'أميتر الكلي I',0,{h:1,s:'I'}],['AR','meter',360,150,'أميتر IR',0,{s:'IR'}],['R','res',360,250,'مقاومة 1kΩ','R 1kΩ',{v:1,ohm:1000}],['Rp','res',520,150,'مقاومة 100Ω','100Ω',{v:1,ohm:100}],['C','cap',520,250,'متسعة C = 9.1nF','C 9.1nF',{v:1}],['V','meter',650,150,'فولتميتر V',0,{s:'V',vw:40}]],
+ nets:[['p','S.a AT.a','h',70],['p','AT.b AR.a Rp.a V.a','h',70],['s','AR.b R.a','v',360],['s','Rp.b V.b C.a','h',205],['n','R.b C.b S.b','h',330]],
+ tip:['احفظها: <b>فرع المقاومة 1kΩ، وفرع المتسعة معه مقاومة 100Ω على التوالي.</b>','الفولتميتر على 100Ω لحساب تيار المتسعة. التردد 1kHz ثم 2 و5 و10kHz.']},
+{fig:'شكل 9-15',vb:[700,370],parts:[['S','ac',60,200,'مولد إشارة 5V p-p','5V p-p'],['R','res',190,70,'مقاومة R = 560Ω','R 560Ω',{ohm:560}],['R1','res',340,150,'مقاومة 100Ω (مع الملف)','100Ω',{v:1,ohm:100}],['L','ind',340,250,'ملف L = 72mH','L 72mH',{v:1}],['R2','res',480,150,'مقاومة 100Ω (مع المتسعة)','100Ω',{v:1,ohm:100}],['C','cap',480,250,'متسعة C = 9.1nF','C 9.1nF',{v:1}],['V','meter',620,200,'فولتميتر Vab',0,{s:'Vab'}]],
+ nets:[['p','S.a R.a','h',70],['p','R.b R1.a R2.a V.a','h',70],['s','R1.b L.a','v',340],['s','R2.b C.a','v',480],['n','L.b C.b V.b S.b','h',330]],
+ tip:['احفظها: <b>R على التوالي مع المصدر، ثم فرعان على التوازي: (100Ω + L) و(100Ω + C).</b>','ثبّت التردد حسب الجدول (9-6)، والتردد الذي يحدث عنده الرنين هو Fr.','قيمة R غير مكتوبة في الشكل: اخترت 560Ω من قائمة (560 و1k و2.2kΩ).']},
+{fig:'شكل 10-5',vb:[720,320],parts:[['S','ac',60,200,'مصدر 220V / 50Hz','220V',{skip3:1}],['TR','xf',250,200,'محولة خافضة (الثانوي 9V)',0,{pins3:['s1','s2']}],['A','meter',400,140,'أميتر A',0,{h:1,s:'A'}],['LP','lamp',520,200,'مصباح 9V',0],['V','meter',620,200,'فولتميتر V',0,{s:'V'}]],
+ nets:[['p','S.a TR.p1','h',140],['n','S.b TR.p2','h',260],['p','TR.s1 A.a','h',140],['p','A.b LP.a V.a','h',140],['n','LP.b V.b TR.s2','h',260]],
+ tip:['احفظها: <b>المحولة الخافضة: الثانوي ← أميتر ← مصباح، والفولتميتر على المصباح.</b>','خطر: طرف 220V لا يوصل بالبريدبورد أبداً. يوصل بالبريدبورد الثانوي فقط، وبإشراف المدرّسة.','أعد التمرين بالمحولة 12V والمصباح 12V.']}
+];
+SPEC.forEach(s=>{const c=mk(s);C.push(c);LAY.push(autoLay(c))});
+C.push({n:'فحص الترانزستور',fig:'',vb:[10,10],parts:[],nets:[],steps:[],tip:['احفظها: <b>القاعدة تعطي قراءة مع الطرفين الآخرين، والجامع والباعث لا يعطيان قراءة.</b>','اضبط الجهاز على وضع فحص الدايود (رمز السهم) أو على الأوم. في الأفوميتر الرقمي: المسبار الأحمر (+) والأسود (−).','ترانزستور NPN: ضع الأحمر على القاعدة والأسود على الباعث ثم على الجامع، فتظهر قراءة نحو 760mV. اعكس المسبارين فتظهر OL.','بين الجامع والباعث تظهر OL في الاتجاهين. وجود قراءة فيهما أو قراءة صفر يعني ترانزستور تالف (قصر)، وعدم وجود قراءة أبداً مع القاعدة يعني تالف (مقطوع).','غالباً قراءة الجامع أقل قليلاً من قراءة الباعث، وبها تميّز بينهما بعد معرفة القاعدة.','ترانزستور PNP: القطبية معكوسة، يوضع الأسود على القاعدة.','ملاحظة: في الأفوميتر العقربي تنعكس القطبية داخلياً (الأحمر سالب). اسأل أستاذك عن جهازكم.','ترتيب الأرجل يختلف من نوع لآخر. مثال: BC547 من اليسار (جامع، قاعدة، باعث)، أما PN2222 فبالعكس (باعث، قاعدة، جامع)، والوجه المسطح أمامك والأرجل للأسفل. راجع ورقة البيانات.']});LAY.push({cols:16,p:[]});
+// ---------- capacitor test (exercise 9): no breadboard ----------
+let capT=0,cerr=0;
+function capMode(s){clearTimeout(capT);const on=ci===18||ci===29;cv.hidden=on;$('#views').hidden=on;$('#capBox').hidden=!on;if(on){$('#sch').hidden=true;ci===18?capGame(s):s===0?trIntro():trGame(s)}root.classList.toggle('tr',ci===29)}
+function capGame(s){clearTimeout(capT);const B=$('#capBox'),flip=Math.random()<.5,T={p:[flip?150:210,292],n:[flip?210:150,272]},nx=T.n[0],px=T.p[0],
+ at={r:null,k:null},jack={r:[130,86],k:[230,86]},home={r:[95,165],k:[265,165]},cl={r:'#e03131',k:'#212529'};let sel=null,lock=false;
+ const pos=q=>at[q]?T[at[q]]:home[q];
+ const lead=q=>{const a=jack[q],b=pos(q),on=sel===q;return`<path d='M${a[0]} ${a[1]}Q${a[0]} ${b[1]-20} ${b[0]} ${b[1]}' fill='none' stroke='${cl[q]}' stroke-width='5' stroke-linecap='round'/><circle data-q='${q}' cx='${b[0]}' cy='${b[1]}' r='14' fill='${cl[q]}' stroke='${on?'#ffc53d':'#fff'}' stroke-width='${on?5:2}'/>`};
+ const render=(txt='— —',bad=false)=>{B.innerHTML=`<svg viewBox='0 0 360 320' style='width:100%;max-height:380px;display:block;direction:ltr;background:var(--paper);border-radius:14px;border:2px solid var(--line)'>
+<rect x='50' y='8' width='260' height='92' rx='12' fill='#2b2e36' stroke='#ffc53d' stroke-width='3'/>
+<rect x='70' y='20' width='220' height='40' rx='6' fill='#c9e7c0'/><text x='180' y='49' text-anchor='middle' font-size='24' font-weight='700' fill='#13241f'>${txt}</text>
+<text x='290' y='92' text-anchor='end' font-size='16' font-weight='700' fill='#ffc53d'>Ω</text>
+<circle cx='130' cy='86' r='8' fill='#e03131'/><circle cx='230' cy='86' r='8' fill='#212529' stroke='#888' stroke-width='2'/>
+<rect x='130' y='185' width='100' height='62' rx='10' fill='#1971c2'/><rect x='${nx<180?130:204}' y='185' width='26' height='62' rx='6' fill='#dee2e6'/>
+${[203,220,237].map(y=>`<text x='${nx<180?143:217}' y='${y}' text-anchor='middle' font-size='20' font-weight='800' fill='#13241f'>−</text>`).join('')}
+<text x='${px<180?143:217}' y='223' text-anchor='middle' font-size='24' font-weight='800' fill='#fff'>+</text>
+<path d='M${nx} 247V${T.n[1]}M${px} 247V${T.p[1]}' stroke='#adb5bd' stroke-width='5'/>
+<circle data-t='n' cx='${nx}' cy='${T.n[1]}' r='15' fill='transparent' stroke='#ffc53d' stroke-width='2' stroke-dasharray='4 4'/>
+<circle data-t='p' cx='${px}' cy='${T.p[1]}' r='15' fill='transparent' stroke='#ffc53d' stroke-width='2' stroke-dasharray='4 4'/>
+${lead('r')}${lead('k')}${bad?`<rect width='360' height='320' fill='#fff' opacity='.55'/><path d='M80 70L280 270M280 70L80 270' stroke='#e03131' stroke-width='22' stroke-linecap='round'/>`:''}</svg>`};
+ const run=(after)=>{lock=true;const seq=['12 kΩ','45 kΩ','180 kΩ','650 kΩ','2.4 MΩ','OL ∞'];let i=0;const tick=()=>{render(seq[i]);if(++i<seq.length)capT=setTimeout(tick,450);else after()};tick()};
+ B.onclick=e=>{const q=e.target.dataset.q,t=e.target.dataset.t;if(lock)return;
+  if(q){if(at[q]){at[q]=null;sel=null}else sel=sel===q?null:q;render();return say(sel?`اخترت المسبار ${sel==='r'?'الأحمر':'الأسود'}. المس رجل المتسعة التي توصله بها.`:'اختر مسباراً ثم المس رجل المتسعة.')}
+  if(t){if(!sel)return say('اختر أحد المسبارين أولاً (الأحمر أو الأسود).','no');if(Object.values(at).includes(t))return say('هذه الرجل مشغولة بالمسبار الآخر.','no');
+   at[sel]=t;sel=null;render();
+   if(at.r&&at.k){if(at.r==='p'&&at.k==='n')run(()=>{win(`ممتاز! الأحمر (+) على الموجب والأسود (−) على السالب، وعدد الأخطاء ${cerr}. المقاومة بدأت صغيرة ثم ارتفعت إلى ما لا نهاية، فالمتسعة صالحة.`);cerr=0});
+    else{cerr++;lock=true;render('— —',true);say('خطأ! المسبار الأحمر (+) يوصل بالرجل الموجبة، والأسود (−) بالسالبة. سيُعاد التمرين...','no');capT=setTimeout(()=>capGame(s),2200)}}
+   else say('جيد. وصّل المسبار الآخر.','ok')}};
+ if(s===0){at.r='p';at.k='n';$('#tools').replaceChildren(btn('إعادة العرض',()=>capGame(0)));say('شاهد: المسبار الأحمر (+) على الرجل الموجبة، والأسود (−) على السالبة (الجهة المظللة بعلامات −).');run(()=>win('اكتمل العرض: المقاومة ترتفع حتى ما لا نهاية، فالمتسعة صالحة. انتقل إلى «وصّل».'))}
+ else{$('#tools').replaceChildren(btn('إعادة',()=>capGame(s)));render();say('وصّل المسبار الأحمر (+) بالرجل الموجبة للمتسعة، والأسود (−) بالرجل السالبة (الجهة المظللة بعلامات −). المس المسبار ثم المس الرجل.')}}
+// ---------- transistor test (stage 2, before exercise 1): no breadboard ----------
+function trGame(s){clearTimeout(capT);const B=$('#capBox'),roles=['e','b','c'].sort(()=>Math.random()-.5),X=[140,180,220],TY=292,
+ names={e:'الباعث E',b:'القاعدة B',c:'الجامع C'},at={r:null,k:null},jack={r:[130,86],k:[230,86]},home={r:[95,165],k:[265,165]},cl={r:'#e03131',k:'#212529'};
+ let sel=null,rd='— —',ans=[null,null,null],solved=false,terr=0,log={},demo=s===1;
+ const val=(r,k)=>roles[r]==='b'&&roles[k]==='e'?'761 mV':roles[r]==='b'&&roles[k]==='c'?'759 mV':'OL';
+ const pairs=[[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]];
+ const pos=q=>at[q]!=null?[X[at[q]],TY]:home[q];
+ const lead=q=>{const a=jack[q],b=pos(q),on=sel===q;return`<path d='M${a[0]} ${a[1]}Q${a[0]} ${b[1]-20} ${b[0]} ${b[1]}' fill='none' stroke='${cl[q]}' stroke-width='5' stroke-linecap='round'/><circle data-q='${q}' cx='${b[0]}' cy='${b[1]}' r='13' fill='${cl[q]}' stroke='${on?'#ffc53d':'#fff'}' stroke-width='${on?5:2}'/>`};
+ const render=()=>{B.innerHTML=`<svg viewBox='0 0 360 335' style='width:100%;max-height:400px;display:block;direction:ltr;background:var(--paper);border-radius:14px;border:2px solid var(--line)'>
+<rect x='50' y='8' width='260' height='92' rx='12' fill='#2b2e36' stroke='#ffc53d' stroke-width='3'/>
+<rect x='70' y='20' width='220' height='40' rx='6' fill='#c9e7c0'/><text x='180' y='49' text-anchor='middle' font-size='24' font-weight='700' fill='#13241f'>${rd}</text>
+<text x='76' y='34' font-size='11' font-weight='700' fill='#13241f'>DIODE</text>
+<circle cx='130' cy='86' r='8' fill='#e03131'/><circle cx='230' cy='86' r='8' fill='#212529' stroke='#888' stroke-width='2'/>
+<path d='M118 250V200Q118 150 180 150Q242 150 242 200V250Z' fill='#2b2e36'/><path d='M130 250V205Q130 165 180 165Q230 165 230 205V250Z' fill='#3d414c'/><text x='180' y='222' text-anchor='middle' font-size='20' font-weight='800' fill='#dee2e6'>NPN</text>
+${X.map((x,i)=>`<path d='M${x} 250V${TY}' stroke='#adb5bd' stroke-width='5'/><circle data-t='${i}' cx='${x}' cy='${TY}' r='14' fill='transparent' stroke='#ffc53d' stroke-width='2' stroke-dasharray='4 4'/><text x='${x}' y='328' text-anchor='middle' font-size='18' font-weight='800' fill='#13241f'>${i+1}${solved?' = '+roles[i].toUpperCase():''}</text>`).join('')}
+${lead('r')}${lead('k')}</svg>
+<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;direction:rtl'>${pairs.map(([r,k])=>`<div class='tip' style='padding:6px;text-align:center;gap:2px'><span style='font-size:.85rem'><span style='color:#ff8f8f'>أحمر ${r+1}</span> ← <span>أسود ${k+1}</span></span><b>${log[r+''+k]||'—'}</b></div>`).join('')}</div>
+${demo?'':`<div class='tip' style='margin-top:8px'><b>حدّد أطراف الترانزستور:</b>${[0,1,2].map(i=>`<div class='row'><b style='min-width:70px'>الرجل ${i+1}</b>${['e','b','c'].map(r=>`<button data-a='${i}:${r}' aria-pressed='${ans[i]===r}'>${names[r]}</button>`).join('')}</div>`).join('')}<div class='row'><button data-c='1'>تحقق</button></div></div>`}`};
+ const check=()=>{if(ans.includes(null))return say('اختر اسماً لكل رجل من الأرجل الثلاث.','no');
+  if(new Set(ans).size<3)return say('لكل رجل اسم مختلف: باعث وقاعدة وجامع.','no');
+  const bad=ans.map((a,i)=>a===roles[i]?0:i+1).filter(Boolean);
+  if(bad.length){terr++;return say(`ليست صحيحة بعد: الرجل ${bad.join(' و')}. جرّب قراءات أكثر. القاعدة هي التي تعطي قراءة مع الطرفين الآخرين عندما يكون المسبار الأحمر عليها.`,'no')}
+  solved=true;render();win(`صحيح! عدد الأخطاء ${terr}.`)};
+ B.onclick=e=>{const d=e.target.dataset;if(solved||demo)return;
+  if(d.q!==undefined){if(at[d.q]!=null){at[d.q]=null;sel=null;rd='— —'}else sel=sel===d.q?null:d.q;render();return say(sel?`اخترت المسبار ${sel==='r'?'الأحمر (+)':'الأسود (−)'}. المس رجل الترانزستور.`:'اختر مسباراً ثم المس رجلاً.')}
+  if(d.t!==undefined){const t=+d.t;if(!sel)return say('اختر أحد المسبارين أولاً (الأحمر أو الأسود).','no');if(Object.values(at).includes(t))return say('هذه الرجل عليها المسبار الآخر.','no');
+   at[sel]=t;sel=null;if(at.r!=null&&at.k!=null){rd=val(at.r,at.k);log[at.r+''+at.k]=rd;render();return say(rd==='OL'?'القراءة OL: لا يمر تيار بين الطرفين بهذا الاتجاه.':`القراءة ${rd}: الوصلة موصّلة بالاتجاه الأمامي (نحو 760mV).`,rd==='OL'?'':'ok')}
+   render();return say('جيد. وصّل المسبار الآخر برجل ثانية.','ok')}
+  if(d.a){const[i,r]=d.a.split(':');ans[+i]=ans[+i]===r?null:r;render();return}
+  if(d.c)check()};
+ if(demo){$('#tools').replaceChildren(btn('إعادة العرض',()=>trGame(1)));let n=0;const step=()=>{if(n===pairs.length){solved=true;at.r=at.k=null;rd='— —';render();return win('اكتمل العرض: القاعدة هي التي أعطت قراءة مع الطرفين الآخرين. الأقل قراءة هو الجامع والأعلى هو الباعث. انتقل إلى «وصّل».')}
+   const[r,k]=pairs[n];at.r=r;at.k=k;rd=val(r,k);log[r+''+k]=rd;render();say(`<b>اختبار ${n+1} من 6:</b> الأحمر على الرجل ${r+1} والأسود على الرجل ${k+1}: القراءة <b>${rd}</b>`);n++;capT=setTimeout(step,1300)};step()}
+ else{$('#tools').replaceChildren(btn('إعادة',()=>trGame(s)));render();say('افحص الأرجل: ضع المسبار الأحمر (+) والأسود (−) على رجلين وانظر القراءة. جرّب الاتجاهين، ثم حدّد القاعدة والباعث والجامع أسفل الرسم.')}}
+// ---------- transistor intro: learn emitter / base / collector ----------
+function trIntro(){clearTimeout(capT);const B=$('#capBox'),seen={};let cur=null,fin=false;
+ const INFO={b:['القاعدة (Base) — الحرف B','هي طرف التحكم. تيار صغير جداً (بالمايكرو أمبير µA) يدخل إليها فيتحكم بتيار أكبر بكثير يمر بين الجامع والباعث. هي الطبقة الوسطى الرقيقة في الترانزستور.'],
+  c:['الجامع (Collector) — الحرف C','يجمع التيار الكبير (بالملي أمبير mA). في ترانزستور NPN يتصل بالموجب عبر الحمل. هو أكبر طبقة، ويتحمل القدرة الأكبر والحرارة.'],
+  e:['الباعث (Emitter) — الحرف E','يطلق حاملات الشحنة نحو الجامع، ويمر فيه تيار القاعدة وتيار الجامع معاً. عليه السهم في الرمز: في NPN يخرج السهم بعيداً عن القاعدة، وفي PNP يدخل نحوها.']};
+ const D={b:[45,150,'#2b8a3e','القاعدة'],c:[200,28,'#d62828','الجامع'],e:[200,272,'#1971c2','الباعث']};
+ const disc=k=>{const[x,y,c,n]=D[k],on=cur===k,tx=k==='b'?x:x+26;return`<circle data-r='${k}' cx='${x}' cy='${y}' r='19' fill='${c}' stroke='${on?'#ffc53d':'#fff'}' stroke-width='${on?5:2}'/><text style='pointer-events:none' x='${x}' y='${y+7}' text-anchor='middle' font-size='20' font-weight='800' fill='#fff'>${k.toUpperCase()}</text><text style='pointer-events:none' x='${tx}' y='${k==='b'?y+38:y+6}' text-anchor='${k==='b'?'middle':'start'}' font-size='15' font-weight='700' fill='#13241f'>${n}${seen[k]?' ✓':''}</text>`};
+ const render=()=>{B.innerHTML=`<svg viewBox='0 0 360 300' style='width:100%;max-height:360px;display:block;direction:ltr;background:var(--paper);border-radius:14px;border:2px solid var(--line)'>
+<circle cx='190' cy='150' r='70' fill='none' stroke='#7b2cbf' stroke-width='4'/>
+<g fill='none' stroke='#7b2cbf' stroke-width='5' stroke-linecap='round'><path d='M64 150H140M140 105V195M142 132L200 92V47M142 168L200 208V253'/></g>
+<polygon points='198,207 179,202 187,191' fill='#7b2cbf'/>
+${disc('b')}${disc('c')}${disc('e')}</svg>
+<div class='tip' style='margin-top:8px'>${cur?`<b>${INFO[cur][0]}</b><p>${INFO[cur][1]}</p>`:'<p>هذا رمز ترانزستور NPN. المس أحد الأطراف الثلاثة (B و C و E) لتتعرف عليه.</p>'}</div>
+<div class='tip' style='margin-top:8px;direction:rtl'><b>العلاقة بين التيارات:</b><p dir='ltr' style='text-align:center;font-size:1.15rem'>IE = IC + IB &nbsp;&nbsp;|&nbsp;&nbsp; IC = β × IB</p><p>التيار الصغير في القاعدة يتحكم بتيار الجامع الأكبر بمقدار β (مثلاً β = 100: كل 1 µA في القاعدة يعطي 100 µA في الجامع).</p></div>`};
+ B.onclick=e=>{const r=e.target.dataset.r;if(!r)return;cur=r;seen[r]=1;render();
+  if(seen.b&&seen.c&&seen.e&&!fin){fin=true;return win('تعرّفت على الأطراف الثلاثة: القاعدة B للتحكم، والجامع C يجمع التيار الكبير، والباعث E عليه السهم. انتقل إلى «شاهد» ثم «وصّل» لتفحصها بالجهاز.')}
+  say(`<b>${INFO[r][0]}</b>`)};
+ $('#tools').replaceChildren();render();say('تعرّف على أطراف الترانزستور: المس B ثم C ثم E.')}
 // ---------- holes and connectivity ----------
 const RZ={P:0,a:2,b:3,c:4,d:5,e:6,f:8,g:9,h:10,i:11,j:12,N:14};
 const hole=h=>({x:+h.slice(1),z:RZ[h[0]]});
@@ -542,19 +712,20 @@ function nav(){
  $('#stages').replaceChildren(...STG.map((t,i)=>btn(t+(done[ci+'-'+i]?' ★':''),()=>{st=i;start()},i===st)))}
 function win(t){done[ci+'-'+st]=1;say(t,'ok');nav()}
 // used holes: pick the free hole of a strip nearest to a wanted row
-function freeHole(s,prefer){const used=new Set();M.parts.forEach(p=>Object.values(p.legs).forEach(h=>used.add(h)));G.wires.forEach(w=>{used.add(w.a);used.add(w.b)});
+function usedSet(){const u=new Set();if(st===2)Object.values(G.pos||{}).forEach(o=>Object.values(o).forEach(h=>u.add(h)));else M.parts.forEach(p=>Object.values(p.legs).forEach(h=>u.add(h)));G.wires.forEach(w=>{u.add(w.a);u.add(w.b)});return u}
+function freeHole(s,prefer){const used=usedSet();
  let list;if(s==='P'||s==='N'){const x=prefer?hole(prefer).x:1;list=Array.from({length:M.L.cols},(_,i)=>s+(i+1)).sort((a,b)=>Math.abs(hole(a).x-x)-Math.abs(hole(b).x-x))}
  else{const col=s.slice(0,-1),rows=[...(s.endsWith('t')?'abcde':'fghij')],z=prefer?RZ[prefer[0]]:4;list=rows.map(r=>r+col).sort((a,b)=>Math.abs(hole(a).z-z)-Math.abs(hole(b).z-z))}
  return list.find(h=>!used.has(h))||list[0]}
 const find=a=>G.par[a]&&G.par[a]!==a?find(G.par[a]):a;
 function addWire(s1,s2,h1,h2){const a=h1||freeHole(s1,h2),b=h2||freeHole(s2,a);G.wires.push({a,b,n:M.sNet[s1],t:performance.now()});G.par[find(s1)]=find(s2)}
 const complete=()=>G.wires.length>=M.jumps.length;
-function start(){M=model(ci);const stageNow=st;
+function start(){STG.splice(0,4,...(ci===29?['1. تعرّف','2. شاهد','3. وصّل','']:['1. شاهد','','2. وصّل','']));M=model(ci);const stageNow=st;
  G={placed:new Set(),wires:[],par:{},sel:null,err:0,peek:0,step:0};
  nav();$('#name').textContent=`${M.c.n} (${M.c.fig})`;
  $('#tip').innerHTML=M.c.tip.map(t=>`<p>${paint(t)}</p>`).join('')+(EXTRA[ci]?`<p>${EXTRA[ci]}</p>`:'');
- if(stageNow>=2)M.parts.forEach(p=>G.placed.add(p.k));
- fit();[watch,build,wireUp,wireUp][stageNow]();schematic();draw()}
+ if(stageNow===3)M.parts.forEach(p=>G.placed.add(p.k));
+ capMode(stageNow);if(ci===18||ci===29)return;fit();$('#trayBox').hidden=true;[watch,build,play,wireUp][stageNow]();schematic();draw()}
 function schematic(){const b=$('#sch');b.hidden=st===3&&!G.peek?true:!showSch&&!G.peek;b.innerHTML=b.hidden?'':svg(M.c,full(M.c))}
 const orderParts=()=>{const ids=M.c.steps.flatMap(s=>s[1].split(' ')).filter(i=>!/^n\d/.test(i));const rank=p=>Math.min(...Object.keys(p.legs).map(k=>{const r=ids.indexOf(k.split('.')[0]);return r<0?99:r}));return[...M.parts].sort((a,b)=>rank(a)-rank(b))};
 const legText=p=>{const e=Object.entries(p.legs);const lab={a:'',b:'',w:'المنزلق ',c:'C ',e:'E '};if(p.kind==='npn')lab.b='B ';if(p.kind==='pot')lab.b='';return e.map(([k,h])=>(lab[k.split('.')[1]]||'')+h).join(' ، ')};
@@ -592,6 +763,65 @@ function tapHole(h){const s=strip(h);
  if(find(s1)===find(s)){draw();return say('هاتان النقطتان موصولتان أصلاً.')}
  const used=new Set();M.parts.forEach(p=>Object.values(p.legs).forEach(x=>used.add(x)));G.wires.forEach(w=>{used.add(w.a);used.add(w.b)});
  addWire(s1,s,used.has(h1)?freeHole(s1,h1):h1,used.has(h)?freeHole(s,h):h);after()}
+// ---------- game mode: stage 2 ----------
+const ROWS='abcdefghij',pp=p=>G.pos&&G.pos[p.k]?{...p,legs:G.pos[p.k]}:p;
+const catOf=p=>CAT[p.cat||{res:'res',pot:'res',cap:'cap',npn:'tr',dio:'dio',led:'dio'}[p.kind]];
+const gfail=t=>{G.err++;draw();say(t,'no')};
+function holeAt(q){let best=null,bd=Math.max(20,scale()*1.2);for(let x=1;x<=M.L.cols;x++)for(const r in RZ){const d=dist(pj([x,0,RZ[r]]),q);if(d<bd){bd=d;best=r+x}}return best}
+function fp(p,H){if('PN'.includes(H[0]))return null;const e=Object.entries(p.legs),rh=(e.find(([,h])=>!'PN'.includes(h[0]))||e[0])[1],dc=hole(H).x-hole(rh).x,dr=ROWS.indexOf(H[0])-ROWS.indexOf(rh[0]),o={};
+ for(const[pin,h]of e){const x=hole(h).x+dc;if(x<1||x>M.L.cols)return null;if('PN'.includes(h[0]))o[pin]=h[0]+x;else{const ri=ROWS.indexOf(h[0])+dr;if(ri<0||ri>9)return null;o[pin]=ROWS[ri]+x}}return o}
+function rebuild(){G.par={};G.wires.forEach(w=>{const a=strip(w.a),b=strip(w.b);G.par[find(a)]=find(b)})}
+function chk(){const by=new Map(),roots=M.c.nets.map(()=>new Set());
+ for(const p of M.parts){const o=G.pos[p.k];if(!o)continue;for(const pin in o){const n=M.netOf[pin];if(n==null)continue;const r=find(strip(o[pin]));if(!by.has(r))by.set(r,new Set());by.get(r).add(n);roots[n].add(r)}}
+ let short=0,miss=0;by.forEach(s=>{if(s.size>1)short++});roots.forEach(s=>{if(s.size>1)miss+=s.size-1});return{short,miss}}
+function netAt(s){const r=find(s);for(const p of M.parts){const o=G.pos&&G.pos[p.k];if(o)for(const pin in o)if(find(strip(o[pin]))===r)return M.netOf[pin]}return null}
+function missPair(){for(let i=0;i<M.c.nets.length;i++){const seen=new Map();for(const p of M.parts){const o=G.pos[p.k];if(!o)continue;for(const pin in o)if(M.netOf[pin]===i){const r=find(strip(o[pin]));if(seen.size&&!seen.has(r))return[[...seen.values()][0],o[pin]];if(!seen.has(r))seen.set(r,o[pin])}}}return null}
+function tryPut(k,o){if(!o)return'لا تتسع القطعة هنا. جرّب مكاناً آخر في اللوحة.';const p=M.parts[k],u=usedSet(),v=Object.values(o);
+ if(v.some(h=>u.has(h)))return'أحد الثقوب مشغول بقطعة أخرى.';
+ if(new Set(v.map(strip)).size<v.length)return'رجلا القطعة في نفس العمود (دائرة قصر). جرّب مكاناً آخر.';
+ G.pos[k]=o;if(chk().short){delete G.pos[k];return'هذا المكان يوصّل القطعة بنقطة خاطئة (قصر). جرّب مكاناً آخر.'}
+ G.placed.add(k);G.pick=null;G.hov=null;G.now=p;G.t=performance.now();return''}
+function putAt(k,H){const e=tryPut(k,fp(M.parts[k],H));if(e)return gfail(e);trayUI();after2()}
+function startExt(p){G.pick=null;G.pos[p.k]={};G.placed.add(p.k);G.now=p;G.t=performance.now();G.ext={k:p.k,pins:Object.keys(p.legs)};trayUI();draw();extPrompt()}
+function extPrompt(){const x=G.ext,p=M.parts[x.k],pin=x.pins[Object.keys(G.pos[x.k]).length],neg=(/\.(b|s2)$/.test(pin)||/^(T0|I0|O0|G)\./.test(pin))!==!!p.swap;
+ say(`<b>${p.name}</b>: المس الثقب الذي توصل به السلك ${neg?'الأسود (−)':'الأحمر (+)'}`)}
+function extLead(h){const x=G.ext,p=M.parts[x.k],pin=x.pins[Object.keys(G.pos[x.k]).length];
+ if(usedSet().has(h))return gfail('هذا الثقب مشغول.');
+ G.pos[x.k][pin]=h;if(chk().short){delete G.pos[x.k][pin];return gfail('هذا الثقب موصول بنقطة مختلفة في المخطط (قصر).')}
+ if(Object.keys(G.pos[x.k]).length===x.pins.length){G.ext=null;trayUI();after2()}else{extPrompt();draw()}}
+function gWire(a,b){const s1=strip(a),s2=strip(b);
+ if(s1===s2){draw();return say('هذان الثقبان متصلان داخلياً ولا يحتاجان سلكاً.')}
+ if(find(s1)===find(s2)){draw();return say('هاتان النقطتان موصولتان أصلاً.')}
+ const u=usedSet(),e1=u.has(a)?freeHole(s1,a):a,e2=u.has(b)?freeHole(s2,b):b;
+ G.wires.push({a:e1,b:e2,n:null,t:performance.now()});rebuild();
+ if(chk().short){G.wires.pop();rebuild();return gfail('هذا السلك يوصّل نقطتين مختلفتين في المخطط (قصر).')}
+ after2()}
+function gTap(h){if(G.ext)return extLead(h);if(G.pick!=null)return putAt(G.pick,h);
+ if(!G.sel){G.sel=h;draw();return say(`اخترت <b>${stripName(strip(h))}</b>. المس الطرف الآخر للسلك.`)}
+ const a=G.sel;G.sel=null;if(a===h){draw();return prompt2()}gWire(a,h)}
+function after2(){const r=chk(),all=M.parts.every(p=>G.pos[p.k]&&Object.keys(G.pos[p.k]).length===Object.keys(p.legs).length);draw();
+ if(all&&!r.short&&!r.miss){G.ok=1;return win(`ممتاز! الدائرة مركّبة وموصّلة بشكل صحيح كهربائياً، وعدد الأخطاء والمساعدات ${G.err}.`)}
+ prompt2('صحيح! ','ok')}
+function prompt2(pre='',k=''){if(G.ext)return extPrompt();const left=G.order.filter(p=>!G.placed.has(p.k));
+ say(pre+(left.length?`خذ القطعة من الصندوق بالأسفل وضعها على البريدبورد (${left.length} باقية). المقترحة الآن: <b>${left[0].name}</b>`:`القطع كلها على اللوحة. الآن مدّ الأسلاك: المس ثقباً ثم ثقباً آخر. بقي <b>${chk().miss}</b> توصيلة.`),k)}
+function pieceBtn(p,i){const b=document.createElement('button');b.style.touchAction='none';
+ b.innerHTML=`<i style="background:${catOf(p)}"></i>${i?'':'⭐ '}${p.name}`;b.setAttribute('aria-pressed',G.pick===p.k);
+ b.onpointerdown=e=>{e.preventDefault();if(G.ext)return say('أكمل توصيل السلكين للقطعة الحالية أولاً.','no');if(p.kind==='ext')return startExt(p);
+  G.pick=p.k;G.sel=null;G.drag={x:e.clientX,y:e.clientY,m:0};b.setPointerCapture(e.pointerId);[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw();
+  say(`أخذت <b>${p.name}</b>. اسحبها وأفلتها على الثقب المناسب في البريدبورد، أو المس الثقب.`)};
+ b.onpointermove=e=>{const d=G.drag;if(!d)return;d.m=Math.hypot(e.clientX-d.x,e.clientY-d.y);const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;G.hov=d.m>10&&x>=0&&y>=0&&x<=r.width&&y<=r.height?holeAt([x,y]):null;draw()};
+ b.onpointerup=()=>{const d=G.drag;G.drag=null;if(!d)return;const h=G.hov;G.hov=null;if(d.m>10&&h)putAt(p.k,h);else draw()};
+ b.onpointercancel=()=>{G.drag=null;G.hov=null;draw()};return b}
+function trayUI(){const t=$('#trayBox');t.hidden=st!==2;if(st!==2)return;const left=G.order.filter(p=>!G.placed.has(p.k));
+ t.replaceChildren(...(left.length?left.map(pieceBtn):[Object.assign(document.createElement('b'),{textContent:'✔ كل القطع على اللوحة. مدّ الأسلاك الآن.'})]))}
+function help(){if(G.ext)return;G.err++;G.sel=null;const p=G.order.find(p=>!G.placed.has(p.k));
+ if(p){if(p.kind==='ext'){G.pos[p.k]={};G.placed.add(p.k);G.now=p;G.t=performance.now();const u=usedSet();for(const[pin,h]of Object.entries(p.legs)){const x=u.has(h)?freeHole(strip(h),h):h;G.pos[p.k][pin]=x;u.add(x)}}
+  else{const c=[p.legs];for(let x=1;x<=M.L.cols;x++)for(const r of ROWS)c.push(fp(p,r+x));c.some(o=>o&&tryPut(p.k,o)==='')}
+  trayUI();return after2()}
+ const pr=missPair();if(pr)gWire(pr[0],pr[1])}
+function play(){G.pos={};G.order=orderParts();G.pick=null;G.hov=null;G.ext=null;G.sel=null;G.ok=0;
+ $('#tools').replaceChildren(btn('💡 ساعدني',help),btn('↩ تراجع سلك',()=>{if(!G.wires.length)return;G.wires.pop();rebuild();G.ok=0;draw();prompt2()}),btn('إلغاء الاختيار',()=>{G.pick=null;G.sel=null;G.hov=null;trayUI();draw();prompt2()}),btn('إعادة',start),schBtn());
+ trayUI();prompt2('لعبة التركيب: ضع القطع في أي أماكن تريدها، والمهم أن تطابق المخطط. ')}
 // ---------- 3D engine ----------
 let W2=0,H2=0,S0=1,C0=[0,0,7],OFF=[0,0],Q=[];
 function rot([x,y,z]){x-=C0[0];z-=C0[2];const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);
@@ -622,7 +852,7 @@ let labels=[];const label=(p,t,bg,al=1,small)=>labels.push({p,t,bg,al,small});
 const CAT={src:'#d62828',res:'#e8710a',cap:'#1971c2',tr:'#7b2cbf',dio:'#8a5a2b',met:'#2b8a3e'},NETC={p:'#e03131',n:'#212529',s:'#0c9aa6'};
 const BAND=['#111111','#7a4a21','#d62828','#f08c00','#ffd43b','#2b8a3e','#1971c2','#7b2cbf','#888888','#ffffff'];
 const P3=(h,y=0)=>{const q=hole(h);return[q.x,y,q.z]};
-const lit=()=>complete()&&st!==1;
+const lit=()=>st===2?!!G.ok:complete()&&st!==1;
 function drawPart(p,al,lift){const e=Object.entries(p.legs),leg='#adb5bd',pt=k=>p.legs[Object.keys(p.legs).find(x=>x.split('.')[1]===k)];
  const Y=v=>v+lift;
  if(p.kind==='ext'){const[x,z]=p.at,c=CAT[p.cat];box(x,lift,z,4.400,1.500,2.600,c,al);
@@ -632,7 +862,7 @@ function drawPart(p,al,lift){const e=Object.entries(p.legs),leg='#adb5bd',pt=k=>
  const hs=e.map(x=>x[1]),mid=hs.reduce((s,h)=>add(s,P3(h),1/hs.length),[0,0,0]);
  if(p.kind==='res'||p.kind==='dio'){const A=P3(hs[0]),B=P3(hs[1]),len=Math.hypot(...sub(B,A)),u=unit(sub(B,A)),m=add(mid,[0,1,0],Y(1)),half=Math.min(1.200,len*.4);
   const s=add(m,u,-half),t=add(m,u,half);tube([A,[A[0],Y(1),A[2]],s],leg,.14,al);tube([t,[B[0],Y(1),B[2]],B],leg,.14,al);
-  if(p.kind==='res'){cyl(s,t,.5,'#e9a45c',al);(bands[p.v]||'').split(' ').filter(Boolean).forEach((d,i)=>{const o=add(s,u,half*2*(.14+i*.24));cyl(o,add(o,u,half*.24),.53,BAND[+d],al,false)})}
+  if(p.kind==='res'){cyl(s,t,.5,p.col||'#e9a45c',al);(bands[p.v]||'').split(' ').filter(Boolean).forEach((d,i)=>{const o=add(s,u,half*2*(.14+i*.24));cyl(o,add(o,u,half*.24),.53,BAND[+d],al,false)})}
   else{cyl(s,t,.45,p.v?'#24262b':'#8a5a2b',al);const ca=p.legs[Object.keys(p.legs)[0]]===hs[0]?s:t,o=add(ca,u,half*.12);cyl(o,add(o,u,half*.35),.48,p.v?'#dee2e6':'#111111',al,false)}}
  else if(p.kind==='npn'){const x=mid[0],z=mid[2];e.forEach(([pin,h])=>{const A=P3(h);tube([A,[A[0],Y(1),z]],leg,.16,al);label([A[0],.15,z+1.200],pin.split('.')[1].toUpperCase(),'#212529',al,true)});
   box(x,Y(1),z,2.800,1.500,1.400,'#6f2dbd',al)}
@@ -661,8 +891,8 @@ function board(){const n=M.L.cols+1;
  for(const r of 'abcdefghij')txt(r,.3,RZ[r]);g.save();g.font=`800 ${Math.max(13,scale()*1.3)}px sans-serif`;g.fillStyle='#c92a2a';txt('+',.45,0);txt('+',n-.45,0);g.fillStyle='#1864ab';txt('−',.45,14);txt('−',n-.45,14);g.restore();
  if(sel)dot(hole(G.sel).x,hole(G.sel).z,.42,'#f08c00')}
 function draw(){g.clearRect(0,0,W2,H2);board();Q=[];labels=[];const now=performance.now();
- M.parts.forEach(p=>{if(G.placed.has(p.k)){const t=G.now===p?Math.min(1,(now-G.t)/450):1;drawPart(p,1,(1-t)*5)}else if(st===1)drawPart(p,.22,0)});
- G.wires.forEach(w=>{const a=P3(w.a),b=P3(w.b),h=Math.min(4,.8+Math.hypot(...sub(b,a))*.18),path=bez(a,b,h,22);tube(path,NETC[M.c.nets[w.n].c],.34);
+ M.parts.forEach(p=>{if(G.placed.has(p.k)){const t=G.now===p?Math.min(1,(now-G.t)/450):1;drawPart(pp(p),1,(1-t)*5)}else if(st===1)drawPart(p,.22,0)});if(st===2&&G.pick!=null&&G.hov){const q=M.parts[G.pick],f=fp(q,G.hov);if(f)drawPart({...q,legs:f},.55,0);else dot(hole(G.hov).x,hole(G.hov).z,.5,'#e03131')}
+ G.wires.forEach(w=>{const a=P3(w.a),b=P3(w.b),h=Math.min(4,.8+Math.hypot(...sub(b,a))*.18),path=bez(a,b,h,22);const nn=st===2?netAt(strip(w.a)):w.n;tube(path,nn==null?'#868e96':NETC[M.c.nets[nn].c],.34);
   if(lit()&&ci!==4&&ci!==8){const i=(now/60)%22|0,q=pj(path[i]);Q.push({d:q[2]+.5,f(){g.fillStyle='#ffe066';g.beginPath();g.arc(q[0],q[1],scale()*.22,0,6.283);g.fill()}})}});
  Q.sort((a,b)=>a.d-b.d).forEach(o=>o.f());
  const fs=Math.max(9,Math.min(14,scale()*.85));g.textAlign='center';g.textBaseline='middle';
@@ -685,6 +915,7 @@ function tap(q){
  if(st===1){const p=nextPart();if(!p)return;const tol=Math.max(30,scale()*2);const d=s=>Math.min(...anchor(s).map(a=>dist(a,q)));
   const hit=M.parts.filter(s=>!G.placed.has(s.k)&&d(s)<tol).sort((a,b)=>d(a)-d(b));const ok=hit.find(s=>s.name===p.name);
   if(ok)return put(ok);G.err++;return prompt('ليس هنا. ','no')}
+ if(st===2){const h=holeAt(q);if(h)gTap(h);return}
  if(st<2||complete())return;
  let best=null,bd=Math.max(20,scale()*1.200);for(let x=1;x<=M.L.cols;x++)for(const r in RZ){const d=dist(pj([x,0,RZ[r]]),q);if(d<bd){bd=d;best=r+x}}
  if(best)tapHole(best)}
@@ -705,9 +936,12 @@ const D=app2d(s0);let T=null,cur=0,timer;const tabs=[...document.querySelectorAl
 function tab(){s0.hidden=true;s1.hidden=false;if(!T)T=app3d(s1);else dispatchEvent(new Event('resize'));T.open(cur,0)}
 tabs.forEach((b,t)=>b.onclick=()=>{ex.classList.remove('go');tab(t)});
 function openEx(i,c){cur=i;home.hidden=true;ex.hidden=false;ex.classList.add('go');title.textContent=c.n;scrollTo(0,0);
- enter.querySelector('.num').innerHTML=badge(c);enter.querySelector('h2').textContent=c.n;enter.hidden=false;clearTimeout(timer);timer=setTimeout(()=>enter.hidden=true,1250);tab(0)}
+ enter.querySelector('.num').innerHTML=c.l;enter.querySelector('h2').textContent=c.n;enter.hidden=false;clearTimeout(timer);timer=setTimeout(()=>enter.hidden=true,1250);tab(0)}
 D.cards.forEach((c,i)=>c.n=NAMES[i]);
-D.cards.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.style.setProperty('--i',i);b.innerHTML=`<span class="num">${badge(c)}</span><b>${c.n}</b>`;b.onclick=()=>openEx(i,c);cards.append(b)});
+const N1=['تحقيق قانون أوم (العلاقة الطردية)','تحقيق قانون أوم (العلاقة العكسية)','ربط المقاومات على التوالي','ربط المقاومات على التوازي','القدرة الكهربائية','فحص المتسعات','ربط البطاريات على التوازي والتوالي والمختلط','قياس المقاومة الداخلية للبطارية','قياس القيمة العظمى للفولتية وزمن الموجة','ربط مقاومة وملف على التوالي (R-L)','ربط مقاومة ومتسعة على التوالي (R-C)','ربط مقاومة وملف ومتسعة على التوالي','ربط مقاومة وملف على التوازي (R-L)','ربط مقاومة ومتسعة على التوازي (R-C)','دائرة رنين التوازي (R-L-C)','قياس الجهد والتيار على خرج المحولة بالمصابيح'];
+const NUM1=[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
+function renderCards(s){cards.replaceChildren();(s===1?N1.map((n,k)=>({i:13+k,n,l:`<span>تمرين<br>رقم ${NUM1[k]}</span>`})):[{i:29,n:'فحص الترانزستور',l:'<span>التمرين<br>التمهيدي</span>'},...D.cards.map((c,i)=>({i,n:c.n,l:badge(c)}))]).forEach((e,k)=>{const b=document.createElement('button');b.className='card';b.style.setProperty('--i',k);b.innerHTML=`<span class="num">${e.l}</span><b>${e.n}</b>`;b.onclick=()=>openEx(e.i,e);cards.append(b)})}
+renderCards(2);
 back.onclick=()=>{ex.hidden=true;home.hidden=false;scrollTo(0,0)};
 
 const SC=document.createElement.bind(document);
@@ -717,13 +951,13 @@ function pcard(list,i,num,title,opt){const b=SC('button');b.className='pc'+(opt.
  b.innerHTML=`<span class="num">${num}</span><b>${title}</b>${opt.badge?`<span class="badge">${opt.badge}</span>`:''}`;
  if(opt.soon)b.setAttribute('aria-disabled','true');else b.onclick=opt.f;list.append(b)}
 const stg=(w)=>w;
-pcard(stageList,0,'1','المرحلة الأولى',{soon:1,badge:'جاري التطوير'});
-pcard(stageList,1,'2','المرحلة الثانية',{f:()=>go('dept')});
+let stage=2;pcard(stageList,0,'1','المرحلة الأولى',{f:()=>{stage=1;dh.textContent='المرحلة الأولى';go('dept')}});
+pcard(stageList,1,'2','المرحلة الثانية',{f:()=>{stage=2;dh.textContent='المرحلة الثانية';go('dept')}});
 pcard(stageList,2,'3','المرحلة الثالثة',{soon:1,badge:'COMING SOON'});
 const ICON={bolt:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',med:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>'};
 const dp=(e)=>`<span class="ic">${ICON[e]}</span>`;
 pcard(deptList,0,dp('bolt'),'قسم الكهرباء',{soon:1,badge:'جاري التطوير'});
-pcard(deptList,1,dp('med'),'صيانة الأجهزة الطبية',{f:()=>go('home')});
+pcard(deptList,1,dp('med'),'صيانة الأجهزة الطبية',{f:()=>{hp.textContent=(stage===1?'المرحلة الأولى':'المرحلة الثانية')+' · اختر التمرين';renderCards(stage);sup.innerHTML=stage===1?'بإشراف المدرسة الفاضلة: <b>الست مُنى</b>':'بإشراف المدرستين الفاضلتين: <b>الست سحر</b> و<b>الست دعاء</b>';go('home')}});
 backS.onclick=()=>go('stages');backD.onclick=()=>go('dept');
 back.onclick=()=>{ex.hidden=true;home.hidden=false;scrollTo(0,0)};
 let shown=false;const start0=()=>{if(shown)return;shown=true;splash.classList.add('bye');go('stages');setTimeout(()=>splash.hidden=true,450)};
